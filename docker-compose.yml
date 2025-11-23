@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  service:
+    build: .
+    container_name: go-service
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/avito?sslmode=disable
+    ports:
+      - "8080:8080"
+    restart: always
+
+  db:
+    image: postgres:15
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: avito
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  pgdata:
